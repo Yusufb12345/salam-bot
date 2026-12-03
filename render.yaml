@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: salam-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python salam_web.py
