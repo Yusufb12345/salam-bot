@@ -35,6 +35,7 @@ PAGE = """<!doctype html>
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Salam Bot</title>
+<meta name="description" content="Salam Bot, merak ettiklerinizi hızlıca bulmanız için tasarlanmış bir soru botudur: hava durumu, döviz, çeviri, hesaplama, resim çizme ve genel bilgi.">
 <style>
   :root { color-scheme: dark; --bg:#12141c; --bot:#2e3847; --me:#2680e6; --accent:#66ccff; }
   * { box-sizing: border-box; }
@@ -93,6 +94,9 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path in ('/', '/index.html'):
             self._send(200, PAGE.encode('utf-8'), 'text/html; charset=utf-8')
+        elif self.path == '/googlebd85e4f299808cfa.html':
+            self._send(200, b'google-site-verification: googlebd85e4f299808cfa.html',
+                       'text/html; charset=utf-8')
         else:
             self._send(404, b'Not found', 'text/plain')
 
